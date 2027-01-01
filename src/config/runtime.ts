@@ -110,7 +110,16 @@ export function splitComma(value: string | undefined): string[] {
 
 export function serverChanUrls(sendkey: string | undefined): string[] {
   const trimmedSendkey = sendkey?.trim()
-  return trimmedSendkey ? [`https://sctapi.ftqq.com/${trimmedSendkey}.send`] : []
+  if (!trimmedSendkey) {
+    return []
+  }
+  // Server酱 Max 的 SendKey（scx-<uid>-<token>）使用专属子域名、Bearer 鉴权和 JSON 正文。
+  // 把 key 放在 URL fragment 中传给通知层；fragment 不会随 HTTP 请求发送，日志中会去掉它。
+  const maxKey = /^scx-([1-9][0-9]{0,19})-([A-Za-z0-9]+)$/.exec(trimmedSendkey)
+  if (maxKey) {
+    return [`https://${maxKey[1]}.max.ft07.com/v1/send#${trimmedSendkey}`]
+  }
+  return [`https://sctapi.ftqq.com/${trimmedSendkey}.send`]
 }
 
 function parsePositiveInteger(value: string, key: string): number {
