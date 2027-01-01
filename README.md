@@ -1,5 +1,7 @@
 # 塔吉多自动签到
 
+> **本 fork 的调整**：`TAYGEDO_SERVERCHAN_SENDKEY` 同时支持 Server酱 Max 的 `scx-...` SendKey（走专属 `/v1/send` 接口与 Bearer 鉴权）；GitHub Actions 的定时签到改为每天北京时间 **01:01**（UTC `1 17 * * *`）。
+
 [![Listed in Awesome NTE](https://raw.githubusercontent.com/zzstar101/awesome-nte/main/assets/badge-listed.svg)](https://github.com/zzstar101/awesome-nte)
 
 使用 TypeScript 实现的塔吉多自动签到工具，支持多账号、自动重登、通知推送和多种自托管部署方式。
@@ -678,6 +680,8 @@ Server 酱：
 ```text
 TAYGEDO_SERVERCHAN_SENDKEY=SCTxxxxxxxxxxxxxxxxxxxxxxxx
 ```
+
+也支持 Server酱 Max 的 SendKey（`scx-...`）；填写同一个变量即可自动选择 Max 的专属推送接口。
 
 两个配置可以同时使用。
 
