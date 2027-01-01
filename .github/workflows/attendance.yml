@@ -9,8 +9,8 @@ on:
         type: boolean
         default: false
   schedule:
-    # 02:00 Asia/Shanghai = 18:00 UTC
-    - cron: '0 18 * * *'
+    # 01:01 Asia/Shanghai = 17:01 UTC (previous day)
+    - cron: '1 17 * * *'
 
 jobs:
   attendance:
@@ -45,6 +45,7 @@ jobs:
           TAYGEDO_UPDATED_ACCOUNTS_PATH: updated-accounts.json
           TAYGEDO_FORCE_RUN: ${{ inputs.force_run || 'false' }}
           TAYGEDO_COIN_TASKS: ${{ vars.TAYGEDO_COIN_TASKS }}
+          TAYGEDO_CLOUD_DURATION: ${{ vars.TAYGEDO_CLOUD_DURATION }}
           TAYGEDO_SHARE_PLATFORM: ${{ vars.TAYGEDO_SHARE_PLATFORM }}
         run: pnpm action
 
