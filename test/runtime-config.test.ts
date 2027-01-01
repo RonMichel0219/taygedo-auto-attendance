@@ -38,6 +38,20 @@ describe('loadRuntimeConfig', () => {
     }))
   })
 
+  it('maps a Server Chan Max SendKey to its dedicated v1 endpoint and keeps Turbo keys unchanged', () => {
+    expect(loadRuntimeConfig({
+      TAYGEDO_SERVERCHAN_SENDKEY: ' scx-13281-AbCdEfGhIjKlMnOpQrStUvWx ',
+    }).notificationUrls).toEqual([
+      'https://13281.max.ft07.com/v1/send#scx-13281-AbCdEfGhIjKlMnOpQrStUvWx',
+    ])
+
+    expect(loadRuntimeConfig({
+      TAYGEDO_SERVERCHAN_SENDKEY: ' SCT123 ',
+    }).notificationUrls).toEqual([
+      'https://sctapi.ftqq.com/SCT123.send',
+    ])
+  })
+
   it('treats blank optional workflow values as unset', () => {
     expect(loadRuntimeConfig({
       TAYGEDO_NOTIFICATION_URLS: '',
