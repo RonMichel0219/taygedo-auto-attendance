@@ -2,10 +2,11 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 describe('scheduled attendance time', () => {
-  it('runs GitHub Actions attendance at 02:00 Asia/Shanghai', () => {
+  it('runs GitHub Actions attendance at 01:01 Asia/Shanghai', () => {
     const workflow = readFileSync('.github/workflows/attendance.yml', 'utf8')
 
-    expect(workflow).toContain("cron: '0 18 * * *'")
+    expect(workflow).toContain("cron: '1 17 * * *'")
+    expect(workflow).not.toContain("cron: '0 18 * * *'")
   })
 
   it('runs Cloudflare Worker cron at 02:00 Asia/Shanghai', () => {
@@ -18,6 +19,7 @@ describe('scheduled attendance time', () => {
     const workflow = readFileSync('.github/workflows/attendance.yml', 'utf8')
 
     expect(workflow).toContain('TAYGEDO_COIN_TASKS: ${{ vars.TAYGEDO_COIN_TASKS }}')
+    expect(workflow).toContain('TAYGEDO_CLOUD_DURATION: ${{ vars.TAYGEDO_CLOUD_DURATION }}')
     expect(workflow).toContain('TAYGEDO_SHARE_PLATFORM: ${{ vars.TAYGEDO_SHARE_PLATFORM }}')
   })
 
